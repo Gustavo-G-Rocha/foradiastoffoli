@@ -1,0 +1,22 @@
+{
+  "name": "foradiastoffoli",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site de apoio ao impeachment do ministro Dias Toffoli, com formulario proprio em PostgreSQL.",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node tools/smoke-test.js",
+    "icones": "powershell -ExecutionPolicy Bypass -File tools/gerar-icones.ps1 && node tools/gerar-favicon-ico.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.4.1",
+    "pg": "^8.13.1"
+  }
+}

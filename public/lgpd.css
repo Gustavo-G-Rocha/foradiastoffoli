@@ -1,0 +1,228 @@
+/* Estilos exclusivos das páginas de texto corrido (Política de Privacidade).
+   Reaproveita as variáveis e o botão definidos em style.css. */
+
+.pagina-texto {
+    background:
+        radial-gradient(circle at 12% -10%, rgba(192, 12, 12, 0.28), transparent 55%),
+        var(--carvao);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    line-height: 1.65;
+}
+
+/* ================= CABEÇALHO ================= */
+
+.cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 18px 32px;
+    background: rgba(20, 5, 5, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--borda);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--texto);
+}
+
+.marca img {
+    border-radius: 8px;
+}
+
+.marca span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.marca strong {
+    font-size: 1.02rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.marca small {
+    font-size: 0.78rem;
+    color: var(--texto-suave);
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.menu a {
+    font-size: 0.92rem;
+    color: var(--texto-suave);
+    text-decoration: none;
+    padding-bottom: 3px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.menu a:hover,
+.menu a[aria-current="page"] {
+    color: #fff;
+    border-bottom-color: var(--vermelho-claro);
+}
+
+/* ================= DOCUMENTO ================= */
+
+.documento {
+    flex: 1;
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 56px 24px 64px;
+}
+
+.documento h1 {
+    margin: 0 0 14px;
+    font-size: clamp(2rem, 4.4vw, 2.8rem);
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    color: #fff;
+}
+
+.chamada {
+    margin: 0 0 10px;
+    font-size: 1.05rem;
+    color: var(--texto-suave);
+}
+
+.atualizacao {
+    margin: 0 0 12px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--borda);
+    font-size: 0.88rem;
+    color: rgba(246, 242, 242, 0.55);
+}
+
+.documento section {
+    margin-top: 34px;
+}
+
+.documento h2 {
+    margin: 0 0 10px;
+    font-size: 1.22rem;
+    color: var(--vermelho-claro);
+    letter-spacing: 0.01em;
+}
+
+.documento p {
+    margin: 0 0 12px;
+    color: rgba(246, 242, 242, 0.86);
+}
+
+.documento ul {
+    margin: 0 0 12px;
+    padding-left: 22px;
+    color: rgba(246, 242, 242, 0.86);
+}
+
+.documento li {
+    margin-bottom: 7px;
+}
+
+.documento li::marker {
+    color: var(--vermelho-claro);
+}
+
+.documento strong {
+    color: #fff;
+}
+
+.documento a {
+    color: var(--vermelho-claro);
+}
+
+.botao-voltar {
+    width: auto;
+    margin-top: 44px;
+    font-size: 1rem;
+    padding: 14px 28px;
+}
+
+/* ================= RODAPÉ ================= */
+
+.rodape {
+    border-top: 1px solid var(--borda);
+    background: rgba(0, 0, 0, 0.35);
+    padding: 34px 24px 40px;
+    text-align: center;
+}
+
+.rodape-marca strong {
+    display: block;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: #fff;
+}
+
+.rodape-marca span {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.88rem;
+    color: var(--texto-suave);
+}
+
+.rodape-menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 22px;
+    margin: 22px 0 18px;
+}
+
+.rodape-menu a {
+    font-size: 0.9rem;
+    color: var(--texto-suave);
+    text-decoration: none;
+}
+
+.rodape-menu a:hover {
+    color: var(--vermelho-claro);
+    text-decoration: underline;
+}
+
+.rodape-legal {
+    margin: 0;
+    font-size: 0.82rem;
+    color: rgba(246, 242, 242, 0.45);
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 700px) {
+    .cabecalho {
+        padding: 14px 18px;
+        position: static;
+    }
+
+    .menu {
+        gap: 16px;
+    }
+
+    .documento {
+        padding: 34px 18px 48px;
+    }
+
+    .botao-voltar {
+        width: 100%;
+    }
+}

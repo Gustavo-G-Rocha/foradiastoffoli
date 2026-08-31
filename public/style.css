@@ -1,0 +1,446 @@
+/* ================= BASE ================= */
+
+:root {
+    --vermelho: #c00c0c;
+    --vermelho-escuro: #7a0000;
+    --vermelho-claro: #ff3b3b;
+    --carvao: #140505;
+    --painel: rgba(20, 5, 5, 0.72);
+    --borda: rgba(255, 255, 255, 0.14);
+    --texto: #f6f2f2;
+    --texto-suave: rgba(246, 242, 242, 0.72);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    background-color: var(--carvao);
+    color: var(--texto);
+    min-height: 100vh;
+}
+
+/* O cartaz é vertical (9:16). Em telas largas, ampliá-lo cortaria quase tudo,
+   então ele vira também o fundo — desfocado e escurecido — e a arte original
+   aparece inteira, sem corte, na coluna da esquerda. */
+.fundo {
+    position: fixed;
+    inset: -6%;
+    z-index: -1;
+    background: url("bgmm.png") no-repeat center center;
+    background-size: cover;
+    filter: blur(38px) brightness(0.34) saturate(1.15);
+    transform: scale(1.08);
+}
+
+.fundo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(192, 12, 12, 0.35), transparent 62%);
+}
+
+/* ================= PALCO (grade principal) ================= */
+
+.palco {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 480px);
+    gap: 56px;
+    align-items: center;
+    max-width: 1240px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 40px 32px;
+}
+
+.cartaz {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+}
+
+/* O <picture> nao pode virar o item flex, senao a imagem estoura a largura
+   em telas estreitas; com display:contents quem se ajusta e o proprio <img>. */
+.cartaz picture {
+    display: contents;
+}
+
+.cartaz img {
+    display: block;
+    min-width: 0;
+    width: auto;
+    max-width: 100%;
+    max-height: calc(100vh - 80px);
+    object-fit: contain;
+    border-radius: 20px;
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(255, 60, 60, 0.35);
+}
+
+/* ================= PAINEL ================= */
+
+.painel {
+    background: var(--painel);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--borda);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.painel-topo h1 {
+    margin: 0;
+    font-size: clamp(2rem, 3.4vw, 2.9rem);
+    line-height: 1.05;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    color: #fff;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.55);
+}
+
+.subtitulo {
+    margin: 10px 0 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--texto-suave);
+}
+
+/* ================= PROGRESSO ================= */
+
+.progresso {
+    margin: 26px 0;
+}
+
+.progresso-rotulo {
+    margin: 0 0 10px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.progresso-rotulo strong {
+    color: var(--vermelho-claro);
+    font-size: 1.45em;
+}
+
+.progresso-trilho {
+    position: relative;
+    width: 100%;
+    height: 16px;
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progresso-barra {
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--vermelho-escuro), var(--vermelho-claro));
+    transition: width 1s ease-in-out;
+}
+
+/* ================= FORMULÁRIO ================= */
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.campo label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--texto-suave);
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--texto);
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.campo select option {
+    background: #1c0808;
+    color: var(--texto);
+}
+
+.campo input:focus,
+.campo select:focus {
+    outline: none;
+    border-color: var(--vermelho-claro);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.campo input[aria-invalid="true"],
+.campo select[aria-invalid="true"] {
+    border-color: var(--vermelho-claro);
+}
+
+.campo-duplo {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 12px;
+}
+
+.consentimento {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--texto-suave);
+    cursor: pointer;
+}
+
+.consentimento input {
+    margin-top: 2px;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--vermelho);
+    flex-shrink: 0;
+}
+
+.consentimento a {
+    color: var(--vermelho-claro);
+}
+
+.aviso {
+    margin: 0;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    background: rgba(255, 59, 59, 0.16);
+    border: 1px solid rgba(255, 59, 59, 0.5);
+    border-radius: 10px;
+}
+
+/* ================= BOTÃO ================= */
+
+.botao {
+    display: inline-block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 18px 32px;
+    font-family: inherit;
+    font-size: 1.25rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    background: linear-gradient(145deg, #a50000, #960305);
+    border: 3px solid transparent;
+    border-radius: 16px;
+    cursor: pointer;
+    box-shadow:
+        0 5px 14px rgba(0, 0, 0, 0.45),
+        inset 0 -3px 5px rgba(255, 255, 255, 0.18);
+    transition: all 0.25s ease;
+}
+
+.botao:hover:not(:disabled) {
+    background: #fff;
+    color: #960305;
+    border-color: #960305;
+    box-shadow: none;
+}
+
+.botao:active:not(:disabled) {
+    background: #fff;
+    color: #960305;
+    border-color: #960305;
+    box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.3);
+    transform: translateY(2px);
+}
+
+.botao:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.botao-secundario {
+    font-size: 1rem;
+    padding: 14px 24px;
+}
+
+/* ================= SUCESSO ================= */
+
+.sucesso {
+    text-align: center;
+    padding: 12px 0;
+}
+
+.sucesso h2 {
+    margin: 0 0 8px;
+    font-size: 1.6rem;
+    color: var(--vermelho-claro);
+    text-transform: uppercase;
+}
+
+.sucesso p {
+    margin: 0 0 18px;
+    line-height: 1.5;
+    color: var(--texto-suave);
+}
+
+/* ================= RODAPÉ ================= */
+
+.painel-rodape {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--borda);
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.painel-rodape a {
+    color: var(--texto-suave);
+    text-decoration: none;
+}
+
+.painel-rodape a:hover {
+    color: var(--vermelho-claro);
+    text-decoration: underline;
+}
+
+/* ================= TELAS MÉDIAS ================= */
+
+@media (max-width: 1100px) {
+    .palco {
+        grid-template-columns: minmax(0, 1fr) minmax(330px, 420px);
+        gap: 36px;
+        padding: 32px 24px;
+    }
+}
+
+/* ================= TELAS BAIXAS (notebooks 768p) ================= */
+
+/* Em telas largas mas baixas o painel nao cabe inteiro; aqui ele encolhe o
+   suficiente para o botao de assinar ficar acima da dobra. */
+@media (min-width: 901px) and (max-height: 880px) {
+    .palco {
+        padding: 24px 28px;
+        gap: 40px;
+    }
+
+    .cartaz img {
+        max-height: calc(100vh - 48px);
+    }
+
+    .painel {
+        padding: 24px;
+    }
+
+    .painel-topo h1 {
+        font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+    }
+
+    .subtitulo {
+        font-size: 0.92rem;
+    }
+
+    .progresso {
+        margin: 18px 0;
+    }
+
+    .progresso-rotulo {
+        font-size: 0.98rem;
+    }
+
+    .formulario {
+        gap: 10px;
+    }
+
+    .campo label {
+        font-size: 0.76rem;
+    }
+
+    .campo input,
+    .campo select {
+        padding: 9px 12px;
+        font-size: 0.95rem;
+    }
+
+    .consentimento {
+        font-size: 0.82rem;
+    }
+
+    .botao {
+        padding: 14px 24px;
+        font-size: 1.1rem;
+    }
+
+    .painel-rodape {
+        margin-top: 16px;
+        padding-top: 12px;
+    }
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 900px) {
+    .palco {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        padding: 20px 16px 40px;
+        min-height: 0;
+    }
+
+    .fundo {
+        background-image: url("bgm.jpeg");
+        filter: blur(28px) brightness(0.3) saturate(1.1);
+    }
+
+    .cartaz img {
+        max-height: 62vh;
+        border-radius: 16px;
+    }
+
+    .painel {
+        padding: 22px 18px;
+        border-radius: 20px;
+    }
+
+    .botao {
+        font-size: 1.1rem;
+        padding: 16px 24px;
+    }
+}
+
+@media (max-width: 380px) {
+    .campo-duplo {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ================= ACESSIBILIDADE ================= */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}

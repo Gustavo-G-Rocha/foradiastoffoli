@@ -1,0 +1,15 @@
+{
+  "name": "Impeachment Já — Fora Dias Toffoli",
+  "short_name": "Impeachment Já",
+  "description": "Abaixo-assinado pelo impeachment do ministro do STF Dias Toffoli.",
+  "start_url": "./",
+  "scope": "./",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "android-chrome-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "android-chrome-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ],
+  "theme_color": "#960305",
+  "background_color": "#140505",
+  "display": "standalone"
+}

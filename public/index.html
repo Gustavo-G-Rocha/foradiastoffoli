@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impeachment Já! — Fora Dias Toffoli</title>
+
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="icon" href="favicon.ico">
+    <link rel="manifest" href="site.webmanifest">
+
+    <meta name="description" content="Assine o abaixo-assinado pelo impeachment do ministro do STF Dias Toffoli.">
+    <meta name="keywords" content="Fora Toffoli, Fora Dias Toffoli, Impeachment, STF, abaixo-assinado">
+    <meta property="og:title" content="Impeachment Já! — Fora Dias Toffoli">
+    <meta property="og:description" content="Assine o abaixo-assinado pelo impeachment do ministro do STF Dias Toffoli.">
+    <meta property="og:image" content="bgmm.png">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Fundo: a mesma arte, ampliada e desfocada, preenchendo qualquer tela -->
+    <div class="fundo" aria-hidden="true"></div>
+
+    <main class="palco">
+
+        <!-- Coluna 1: o cartaz inteiro, sem corte -->
+        <figure class="cartaz">
+            <picture>
+                <source media="(max-width: 900px)" srcset="bgm.jpeg">
+                <img src="bgmm.png" alt="Fora Dias Toffoli — Impeachment Já">
+            </picture>
+        </figure>
+
+        <!-- Coluna 2: contagem e formulário -->
+        <section class="painel">
+
+            <header class="painel-topo">
+                <h1>Impeachment Já</h1>
+                <p class="subtitulo">Assine o abaixo-assinado pelo impeachment do ministro Dias Toffoli.</p>
+            </header>
+
+            <div class="progresso">
+                <p class="progresso-rotulo" id="progress-label">Carregando assinaturas…</p>
+                <div class="progresso-trilho">
+                    <div class="progresso-barra" id="progress-bar"></div>
+                </div>
+            </div>
+
+            <form class="formulario" id="form-assinatura" novalidate>
+                <div class="campo">
+                    <label for="nome">Nome completo</label>
+                    <input type="text" id="nome" name="nome" autocomplete="name" maxlength="120" required>
+                </div>
+
+                <div class="campo">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" autocomplete="email" maxlength="160" required>
+                </div>
+
+                <div class="campo">
+                    <label for="telefone">Telefone (com DDD)</label>
+                    <input type="tel" id="telefone" name="telefone" autocomplete="tel" maxlength="20" placeholder="(41) 99999-9999" required>
+                </div>
+
+                <div class="campo-duplo">
+                    <div class="campo campo-uf">
+                        <label for="estado">Estado</label>
+                        <select id="estado" name="estado" required>
+                            <option value="">UF</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="cidade">Cidade</label>
+                        <input type="text" id="cidade" name="cidade" autocomplete="address-level2" maxlength="100" required>
+                    </div>
+                </div>
+
+                <label class="consentimento">
+                    <input type="checkbox" id="consentiu" name="consentiu" required>
+                    <span>Li e aceito a <a href="lgpd.html">Política de Privacidade</a> e autorizo o uso dos meus dados para registrar esta assinatura.</span>
+                </label>
+
+                <p class="aviso" id="aviso" role="alert" hidden></p>
+
+                <button type="submit" class="botao" id="botao-enviar">Assine agora!</button>
+            </form>
+
+            <div class="sucesso" id="sucesso" hidden>
+                <h2>Assinatura registrada!</h2>
+                <p>Obrigado por assinar. Compartilhe com mais gente para chegarmos à meta.</p>
+                <button type="button" class="botao botao-secundario" id="botao-compartilhar">Compartilhar</button>
+            </div>
+
+            <footer class="painel-rodape">
+                <a href="lgpd.html">Política de Privacidade (LGPD)</a>
+            </footer>
+
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
